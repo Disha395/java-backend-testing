@@ -6,6 +6,7 @@
       <list>
         <option value="$PROJECT_DIR$/learning-JUnit5-Jupiter/pom.xml" />
         <option value="$PROJECT_DIR$/02-Mockito/pom.xml" />
+        <option value="$PROJECT_DIR$/spring-boot-testing/pom.xml" />
       </list>
     </option>
   </component>

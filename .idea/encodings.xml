@@ -3,5 +3,6 @@
   <component name="Encoding">
     <file url="file://$PROJECT_DIR$/02-Mockito/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/learning-JUnit5-Jupiter/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/spring-boot-testing/src/main/java" charset="UTF-8" />
   </component>
 </project>
