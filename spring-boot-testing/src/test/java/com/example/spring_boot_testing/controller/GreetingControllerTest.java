@@ -70,4 +70,58 @@ class GreetingControllerTest {
                 .andExpect(jsonPath("$.id").value(1))
                 .andExpect(jsonPath("$.name").value("Alex"))
                 .andExpect(jsonPath("$.email").value("alex@example.com"));
-    }}
+    }
+
+
+    @Test
+    void shouldReturnBadRequestWhenNameIsBlank() throws Exception {
+
+        String requestBody = """
+            {
+                "name": "",
+                "email": "alex@example.com"
+            }
+            """;
+
+        mockMvc.perform(post("/users")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(requestBody))
+                .andExpect(status().isBadRequest());
+    }
+    @Test
+    void shouldReturnBadRequestWhenEmailIsInvalid() throws Exception {
+
+        String requestBody = """
+            {
+                "name": "Alex",
+                "email": "not-an-email"
+            }
+            """;
+
+        mockMvc.perform(post("/users")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(requestBody))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void shouldReturnBadRequestWhenNameIsTooShort() throws Exception {
+
+        String requestBody = """
+            {
+                "name": "A",
+                "email": "alex@example.com"
+            }
+            """;
+
+        mockMvc.perform(post("/users")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(requestBody))
+                .andExpect(status().isBadRequest());
+    }
+
+
+
+
+}
+
